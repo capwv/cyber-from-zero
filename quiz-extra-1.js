@@ -1,4 +1,3 @@
-/* Quiz volume pass: +3 questions per lesson (merged by id after curriculum loads) */
 (function(){
 var EXTRA={
 'intro':[

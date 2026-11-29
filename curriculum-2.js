@@ -1,4 +1,3 @@
-/* Curriculum part 2: encryption, web vulnerabilities, securing yourself */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {

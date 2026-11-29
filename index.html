@@ -61,7 +61,6 @@ code, pre, .mono {
   text-align: left;
 }
 
-/* ===== Topbar ===== */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   background: rgba(15,20,32,.92);
@@ -80,7 +79,6 @@ code, pre, .mono {
 .progress-bar { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width .5s ease; }
 
-/* ===== Layout ===== */
 .layout { max-width: 1200px; margin: 0 auto; display: flex; gap: 24px; padding: 24px 20px 80px; align-items: flex-start; }
 
 .sidebar {
@@ -111,13 +109,11 @@ code, pre, .mono {
 
 .content { flex: 1; min-width: 0; }
 
-/* ===== Hero ===== */
 .hero { background: linear-gradient(135deg, var(--panel), var(--panel2)); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
 .hero h2 { margin-bottom: 10px; font-size: 1.6rem; }
 .hero p { color: var(--muted); margin-bottom: 10px; }
 .hero-hint { color: var(--accent) !important; font-weight: 700; }
 
-/* ===== Lesson ===== */
 .lesson { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
 .lesson h2.lesson-title { font-size: 1.5rem; margin-bottom: 6px; }
 .lesson .lesson-sub { color: var(--muted); margin-bottom: 22px; font-size: .95rem; }
@@ -133,10 +129,10 @@ pre {
   border-radius: 12px; padding: 16px 18px; margin: 12px 0 18px;
   overflow-x: auto; font-size: .9rem; line-height: 1.7;
 }
-pre .c { color: #5b6b8c; }          /* comment */
-pre .k { color: var(--accent); }    /* keyword */
-pre .s { color: var(--green); }     /* string */
-pre .n { color: var(--amber); }     /* number */
+pre .c { color: #5b6b8c; }
+pre .k { color: var(--accent); }
+pre .s { color: var(--green); }
+pre .n { color: var(--amber); }
 
 .note {
   background: rgba(77,163,255,.08); border: 1px solid rgba(77,163,255,.35);
@@ -151,7 +147,6 @@ table.demo th, table.demo td { border: 1px solid var(--border); padding: 6px 14p
 table.demo th { background: var(--panel2); color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 
-/* ===== Quiz ===== */
 .quiz-box, .exercise-box {
   margin-top: 30px; border: 1px solid var(--border); border-radius: 14px;
   padding: 20px; background: var(--panel2);
@@ -181,7 +176,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 }
 .quiz-result.show { display: block; background: rgba(46,204,113,.1); border: 1px solid var(--green); color: #8deab5; }
 
-/* ===== Exercises ===== */
 .exercise { margin: 16px 0; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
 .exercise .task { font-weight: 700; margin-bottom: 10px; }
 .solution-toggle {
@@ -195,7 +189,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 .solution pre { margin-bottom: 6px; }
 .solution .why { color: var(--muted); font-size: .88rem; }
 
-/* ===== Lesson nav buttons ===== */
 .lesson-nav { display: flex; justify-content: space-between; margin-top: 34px; gap: 12px; }
 .lesson-nav button {
   padding: 11px 22px; border-radius: 10px; border: 1px solid var(--border);
@@ -214,7 +207,6 @@ table.demo td { font-family: 'JetBrains Mono', monospace; color: #c7d1e6; }
 }
 .complete-badge.show { display: block; }
 
-/* ===== Mobile ===== */
 .menu-toggle {
   display: none; position: fixed; bottom: 18px; inset-inline-start: 18px; z-index: 60;
   padding: 12px 20px; border-radius: 99px; border: none;
@@ -243,7 +235,6 @@ textarea{width:100%;background:#040913;color:#d6e6ff;border:1px solid var(--bord
 footer a{color:var(--accent)}
 .content,.lesson{max-width:100%}.content{width:100%}pre{max-width:100%}.lesson p,.lesson li,.opt{overflow-wrap:anywhere}.lesson table{max-width:100%}
 
-/* SAMS-MIS visual language: ink-black surfaces, blue glass and quiet geometry. */
 :root{--bg:#06070a;--panel:#0a0c12;--panel2:#101522;--border:rgba(255,255,255,.10);--text:#f5f7fa;--muted:#98a1b3;--accent:#3b82f6;--accent2:#7aa7ff;--code-bg:#070a11}
 body{position:relative;isolation:isolate;background-image:radial-gradient(820px 420px at 50% -12%,rgba(59,130,246,.20),transparent 68%),radial-gradient(560px 340px at 88% 8%,rgba(139,92,246,.10),transparent 70%),radial-gradient(560px 340px at 8% 22%,rgba(56,189,248,.08),transparent 70%);background-attachment:fixed}
 .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(760px 360px at 50% -10%,rgba(59,130,246,.11),transparent 70%)}
@@ -275,7 +266,6 @@ pre,textarea{border-color:rgba(255,255,255,.12);background:#070a11}pre .k{color:
 .cta{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:12px;box-shadow:0 8px 30px rgba(59,130,246,.2)}
 footer{position:relative;border-top:1px solid rgba(255,255,255,.08);padding-top:24px!important}
 
-/* Ahmed's contact footer */
 .contact-footer{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;padding:24px 16px 8px;border-top:1px solid rgba(255,255,255,.10);text-align:center;color:var(--muted)}
 .contact-footer .contact-name{color:var(--text);font-size:1.1rem;font-weight:800;letter-spacing:.01em}
 .contact-footer .contact-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
@@ -289,7 +279,6 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.08);padding-top:
 
 #py-output pre{white-space:pre-wrap;background:#070a11;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;margin:12px 0;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:1.7;color:#d6e6ff;max-height:420px;overflow:auto}#py-output img{max-width:100%;border-radius:12px;margin:10px 0;background:#fff;display:block}
 
-/* ===== Cyber security lab ===== */
 .tool{border:1px solid var(--border);border-radius:14px;padding:18px;margin:18px 0;background:rgba(255,255,255,.02)}
 .tool h3{margin:0 0 8px;color:var(--accent);font-size:1.1rem}
 .tool .small{color:var(--muted)}
@@ -397,7 +386,7 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.08);padding-top:
 <script src="lab-core.js"></script>
 <script src="lab.js"></script>
 <script src="app.js"></script>
-<script>/* standalone waw: Cairo draws a lone و like a Latin g next to Latin words, so render it with Noto Sans Arabic */
+<script>
 (function(){if(window.__waw)return;window.__waw=1;try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600&display=swap';document.head.appendChild(l);var st=document.createElement('style');st.textContent=".w{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif!important;font-weight:600}";document.head.appendChild(st)}catch(e){}
 var RE=/(^|\s)\u0648(?=\s|$)/,SKIP={SCRIPT:1,STYLE:1,CODE:1,PRE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1,INPUT:1};
 function fix(n){if(n.nodeType===3){if(!RE.test(n.nodeValue))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.isContentEditable)return;var f=document.createDocumentFragment(),s=n.nodeValue,re=/(^|\s)\u0648(?=\s|$)/g,last=0,m;while((m=re.exec(s))){var at=m.index+m[1].length;f.appendChild(document.createTextNode(s.slice(last,at)));var sp=document.createElement('span');sp.className='w';sp.textContent='\u0648';f.appendChild(sp);last=at+1}f.appendChild(document.createTextNode(s.slice(last)));p.replaceChild(f,n)}else if(n.nodeType===1&&n.className!=='w'&&!SKIP[n.nodeName]){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}

@@ -1,4 +1,3 @@
-/* Curriculum part 1: intro, CIA triad, threats, passwords, phishing, malware, networks */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {

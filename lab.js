@@ -1,4 +1,3 @@
-/* معمل الأمن التفاعلي — UI: Caesar tool, cipher challenges, password meter, phishing game */
 (function () {
 'use strict';
 var C = window.CYBER_CORE;
@@ -8,7 +7,6 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/* ============ 1) Caesar tool ============ */
 var shiftRange = el('caesar-shift');
 var shiftVal = el('caesar-shift-val');
 shiftRange.addEventListener('input', function () { shiftVal.textContent = shiftRange.value; });
@@ -22,7 +20,6 @@ function runCaesar(decrypt) {
 el('caesar-enc').addEventListener('click', function () { runCaesar(false); });
 el('caesar-dec').addEventListener('click', function () { runCaesar(true); });
 
-/* ============ 2) Cipher challenges ============ */
 var chHost = el('cipher-challenges');
 C.CIPHER_CHALLENGES.forEach(function (ch) {
   var box = document.createElement('div');
@@ -57,7 +54,6 @@ C.CIPHER_CHALLENGES.forEach(function (ch) {
   chHost.appendChild(box);
 });
 
-/* ============ 3) Password strength tester ============ */
 var pwIn = el('pw-in');
 var meterColors = ['#ff6b6b', '#ff6b6b', '#ffc048', '#4da3ff', '#2ecc71'];
 pwIn.addEventListener('input', function () {
@@ -83,7 +79,6 @@ pwIn.addEventListener('input', function () {
   }).join('');
 });
 
-/* ============ 4) Spot-the-phishing game ============ */
 var phishIdx = 0, phishScore = 0, phishAnswered = false;
 
 function renderPhishCard() {
@@ -148,7 +143,6 @@ function renderPhishCard() {
 }
 renderPhishCard();
 
-/* ============ missions panel + reset ============ */
 function refreshMissions() {
   var panel = el('missions-panel');
   if (panel.hidden) return;

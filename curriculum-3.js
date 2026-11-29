@@ -1,4 +1,3 @@
-/* Curriculum part 3: privacy, incident response, careers, capstone */
 var CURRICULUM = window.CURRICULUM || [];
 CURRICULUM.push(
 {

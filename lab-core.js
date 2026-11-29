@@ -1,9 +1,6 @@
-/* معمل الأمن التفاعلي — core: pure logic (no DOM, testable in node)
-   Caesar cipher, password strength model, phishing game data */
 (function (global) {
 'use strict';
 
-/* ================= Caesar cipher ================= */
 function caesarShiftChar(ch, shift) {
   var c = ch.charCodeAt(0);
   if (c >= 65 && c <= 90) return String.fromCharCode(65 + ((c - 65 + shift) % 26 + 26) % 26);
@@ -17,14 +14,6 @@ function caesar(text, shift) {
 }
 function caesarDecrypt(text, shift) { return caesar(text, 26 - (shift % 26)); }
 
-/* ================= Password strength model =================
-   Model (documented, deterministic):
-   - pool = size of character set actually used:
-     lowercase 26 + uppercase 26 + digits 10 + symbols 33
-   - combinations = pool ^ length
-   - attacker speed = 10 billion guesses/sec (10^10), offline attack on a fast hash
-   - average crack time = combinations / (2 * speed)
-   Common passwords and trivial patterns collapse to 'instant'. */
 var GUESSES_PER_SEC = 1e10;
 
 var COMMON_PASSWORDS = [
@@ -52,19 +41,17 @@ function isCommonPassword(pw) {
   return false;
 }
 
-/* seconds to crack on average; Infinity-safe via log math */
 function crackSeconds(pw) {
   if (!pw) return 0;
-  if (isCommonPassword(pw)) return 0.05; /* first guesses */
+  if (isCommonPassword(pw)) return 0.05;
   var pool = passwordPool(pw);
   if (pool === 0) return 0;
   var logCombos = pw.length * Math.log10(pool);
   var logAvg = logCombos - Math.log10(2 * GUESSES_PER_SEC);
   if (logAvg < 15) return Math.pow(10, logAvg);
-  return { log10: logAvg }; /* too big for a double to be meaningful */
+  return { log10: logAvg };
 }
 
-/* human-readable Arabic duration from crackSeconds result */
 function humanizeCrack(res) {
   if (typeof res === 'object') {
     var yearsLog = res.log10 - Math.log10(31557600);
@@ -98,7 +85,6 @@ function roundNice(x) {
   return (Math.round(x * 10) / 10).toString();
 }
 
-/* score 0..4 + checklist for the UI */
 function analyzePassword(pw) {
   var checks = [
     { id: 'len12', label: '12 حرف أو أكتر', ok: pw.length >= 12 },
@@ -129,7 +115,6 @@ function analyzePassword(pw) {
   };
 }
 
-/* ================= Cipher challenges (answers verified by node tests) ================= */
 var CIPHER_CHALLENGES = [
   { id: 1, hint: 'مستوى سهل: كلمة إنجليزية من 5 حروف معناها "أهلاً"', answer: 'HELLO' },
   { id: 2, hint: 'كلمة من 8 حروف معناها "الأمان"', answer: 'SECURITY' },
@@ -137,15 +122,13 @@ var CIPHER_CHALLENGES = [
   { id: 4, hint: 'كلمة من 7 حروف معناها "الدفاع"', answer: 'DEFENSE' },
   { id: 5, hint: 'كلمة من 6 حروف معناها "مخترق"', answer: 'HACKER' }
 ];
-/* deterministic shifts per challenge */
+
 var CHALLENGE_SHIFTS = [3, 5, 7, 11, 13];
 CIPHER_CHALLENGES.forEach(function (c, i) {
   c.shift = CHALLENGE_SHIFTS[i];
   c.cipher = caesar(c.answer, c.shift);
 });
 
-/* ================= Spot-the-phishing game =================
-   All scenarios are fictional, written for training. */
 var PHISH_CARDS = [
   {
     kind: 'إيميل',
@@ -210,7 +193,6 @@ var PHISH_CARDS = [
   }
 ];
 
-/* meta for hero stats (computed, not hardcoded) */
 var CYBER_LAB_META = {
   challenges: CIPHER_CHALLENGES.length + PHISH_CARDS.length,
   cipherChallenges: CIPHER_CHALLENGES.length,

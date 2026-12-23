@@ -113,14 +113,13 @@
     var nav = document.getElementById('nav');
     nav.innerHTML = '';
     CURRICULUM.forEach(function (l, idx) {
-      var item = document.createElement('button');
-      item.type='button';
+      var item = document.createElement('a');
+      item.href = '#' + l.id;
       item.className = 'nav-item';
       item.dataset.id = l.id;
       item.innerHTML = '<span class="check">' + (progress.done[l.id] ? '✓' : '') + '</span>' +
         '<span class="num">' + (idx + 1) + '</span><span>' + esc(l.nav) + '</span>';
       item.addEventListener('click', function () {
-        openLesson(l.id);
         document.getElementById('sidebar').classList.remove('open');
       });
       nav.appendChild(item);
@@ -185,10 +184,10 @@
     }
 
     document.getElementById('prev-btn').addEventListener('click', function () {
-      if (idx > 0) openLesson(CURRICULUM[idx - 1].id);
+      if (idx > 0) window.location.hash = CURRICULUM[idx - 1].id;
     });
     document.getElementById('next-btn').addEventListener('click', function () {
-      if (idx < CURRICULUM.length - 1) openLesson(CURRICULUM[idx + 1].id);
+      if (idx < CURRICULUM.length - 1) window.location.hash = CURRICULUM[idx + 1].id;
     });
 
     document.querySelectorAll('.nav-item').forEach(function (n) {
@@ -306,8 +305,8 @@
     document.getElementById('sidebar').classList.toggle('open');
   });
 
-  document.getElementById('lab-link').onclick=()=>{document.getElementById('hero').style.display='none';document.getElementById('lesson').style.display='none';document.getElementById('lab').hidden=false;document.getElementById('sidebar').classList.remove('open');if(window.CYBER_LAB_FOCUS)window.CYBER_LAB_FOCUS();};
-  document.getElementById('home-link').onclick=()=>{document.getElementById('lab').hidden=true;document.getElementById('lesson').style.display='none';document.getElementById('hero').style.display='block';};
+  document.getElementById('lab-link').onclick=()=>{location.hash='lab';};
+  document.getElementById('home-link').onclick=()=>{location.hash='';};
   document.getElementById('start-btn').onclick=()=>{document.querySelector('.nav-item').click();};
 
   (function fillStats(){
@@ -319,6 +318,28 @@
     document.getElementById('stat-challenges').textContent = meta.challenges;
   })();
 
+  function routeFromHash() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    if (id === 'lab') {
+      currentLesson = null;
+      document.getElementById('hero').style.display = 'none';
+      document.getElementById('lesson').style.display = 'none';
+      document.getElementById('lab').hidden = false;
+      document.getElementById('sidebar').classList.remove('open');
+      if (window.CYBER_LAB_FOCUS) window.CYBER_LAB_FOCUS();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var match = CURRICULUM.some(function (lesson) { return lesson.id === id; });
+    if (match) { openLesson(id); return; }
+    currentLesson = null;
+    document.getElementById('lab').hidden = true;
+    document.getElementById('lesson').style.display = 'none';
+    document.getElementById('hero').style.display = 'block';
+  }
+
   buildNav();
   refreshProgressUI();
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
 })();

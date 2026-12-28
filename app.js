@@ -77,8 +77,8 @@
       for (var j = 0; j < seg.length; j++) {
         if (j % 2 === 1) { seg[j] = '<span class="s">' + seg[j] + '</span>'; continue; }
         seg[j] = seg[j]
-          .replace(/(--[a-zA-Z][\w-]*|-\w)\b/g, '<span class="n">$1</span>')
-          .replace(KW_RE, '<span class="k">$1</span>');
+          .replace(KW_RE, '<span class="k">$1</span>')
+          .replace(/(--[a-zA-Z][\w-]*|-\w)\b/g, '<span class="n">$1</span>');
       }
       parts[i] = seg.join('');
     }
